@@ -33,8 +33,9 @@ class GoalProButton extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final enabled = onPressed != null;
     // While loading keep the "enabled" look, but swallow taps.
-    final VoidCallback? handler =
-        !enabled ? null : (isLoading ? () {} : onPressed);
+    final VoidCallback? handler = !enabled
+        ? null
+        : (isLoading ? () {} : onPressed);
 
     final child = isLoading
         ? Builder(
@@ -54,30 +55,39 @@ class GoalProButton extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
               ],
               Flexible(
-                child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           );
 
     final button = switch (variant) {
-      GoalProButtonVariant.primary =>
-        FilledButton(onPressed: handler, child: child),
+      GoalProButtonVariant.primary => FilledButton(
+        onPressed: handler,
+        child: child,
+      ),
       GoalProButtonVariant.dark => FilledButton(
-          onPressed: handler,
-          style: FilledButton.styleFrom(
-            backgroundColor:
-                isDark ? AppColors.navyElevated : AppColors.obsidian,
-            foregroundColor: isDark ? AppColors.pearl : AppColors.electricMint,
-            side: isDark
-                ? const BorderSide(color: AppColors.darkBorder, width: 1.5)
-                : null,
-          ),
-          child: child,
+        onPressed: handler,
+        style: FilledButton.styleFrom(
+          backgroundColor: isDark ? AppColors.navyElevated : AppColors.obsidian,
+          foregroundColor: isDark ? AppColors.pearl : AppColors.pitchEmerald,
+          side: isDark
+              ? const BorderSide(color: AppColors.darkBorder, width: 1.5)
+              : null,
         ),
-      GoalProButtonVariant.secondary =>
-        OutlinedButton(onPressed: handler, child: child),
-      GoalProButtonVariant.ghost =>
-        TextButton(onPressed: handler, child: child),
+        child: child,
+      ),
+      GoalProButtonVariant.secondary => OutlinedButton(
+        onPressed: handler,
+        child: child,
+      ),
+      GoalProButtonVariant.ghost => TextButton(
+        onPressed: handler,
+        child: child,
+      ),
     };
 
     return Semantics(
@@ -91,7 +101,9 @@ class GoalProButton extends StatelessWidget {
             minHeight: AppSpacing.minTouch,
             minWidth: AppSpacing.minTouch,
           ),
-          child: expand ? SizedBox(width: double.infinity, child: button) : button,
+          child: expand
+              ? SizedBox(width: double.infinity, child: button)
+              : button,
         ),
       ),
     );

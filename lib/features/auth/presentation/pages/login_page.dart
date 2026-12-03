@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:goal_pro/core/router/app_router.dart';
+import 'package:goal_pro/features/auth/presentation/widgets/auth_header.dart';
 import 'package:local_auth/local_auth.dart';
 
 import '../../../../core/error/failure.dart';
@@ -37,7 +39,8 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> _checkBiometrics() async {
     var available = false;
     try {
-      available = await _localAuth.isDeviceSupported() &&
+      available =
+          await _localAuth.isDeviceSupported() &&
           (await _localAuth.getAvailableBiometrics()).isNotEmpty;
     } on PlatformException {
       available = false;
@@ -65,11 +68,11 @@ class _LoginPageState extends State<LoginPage> {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     context.read<AuthBloc>().add(
-          AuthLoginRequested(
-            phone: _identity.text.trim(),
-            password: _password.text,
-          ),
-        );
+      AuthLoginRequested(
+        phone: _identity.text.trim(),
+        password: _password.text,
+      ),
+    );
   }
 
   Future<void> _biometricLogin() async {
@@ -98,16 +101,8 @@ class _LoginPageState extends State<LoginPage> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _toggleLocale() {
-    final next = context.locale.languageCode == 'ar'
-        ? const Locale('en')
-        : const Locale('ar');
-    context.setLocale(next);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final isArabic = context.locale.languageCode == 'ar';
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -138,16 +133,18 @@ class _LoginPageState extends State<LoginPage> {
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight,
-                  ),
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _LoginHero(
-                        isArabic: isArabic,
-                        onLocaleTap: _toggleLocale,
+                      const AuthHeader(
+                        key: Key('login_header'),
+                        buttonText: 'register.register',
+                        authTitle: 'login.title',
+                        authSubtitle: 'login.subtitle',
+                        route: AppRoutes.register,
                       ),
+                      const SizedBox(height: AppSpacing.xl),
                       Transform.translate(
                         offset: const Offset(0, -20),
                         child: Padding(
@@ -161,9 +158,7 @@ class _LoginPageState extends State<LoginPage> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(22),
-                              border: Border.all(
-                                color: AppColors.lightBorder,
-                              ),
+                              border: Border.all(color: AppColors.lightBorder),
                               boxShadow: [
                                 BoxShadow(
                                   color: AppColors.obsidian.withAlpha(18),
@@ -175,14 +170,12 @@ class _LoginPageState extends State<LoginPage> {
                             child: Form(
                               key: _formKey,
                               child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.stretch,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   if (invalidCredentials)
                                     const _AuthAlert(
                                       isError: true,
-                                      messageKey:
-                                          'login.invalid_credentials',
+                                      messageKey: 'login.invalid_credentials',
                                     ),
                                   if (rateLimited) ...[
                                     const _AuthAlert(
@@ -201,7 +194,9 @@ class _LoginPageState extends State<LoginPage> {
                                   const SizedBox(height: AppSpacing.xs),
                                   TextFormField(
                                     controller: _identity,
-                                    style: const TextStyle(color: AppColors.ink),
+                                    style: const TextStyle(
+                                      color: AppColors.ink,
+                                    ),
                                     focusNode: _identityFocus,
                                     enabled: !isLoading,
                                     keyboardType: TextInputType.emailAddress,
@@ -219,14 +214,25 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       filled: true,
                                       fillColor: Colors.white,
-                                      hintStyle: const TextStyle(color: AppColors.slate400),
+                                      hintStyle: const TextStyle(
+                                        color: AppColors.slate400,
+                                      ),
                                       enabledBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(AppRadius.md),
-                                        borderSide: const BorderSide(color: AppColors.lightBorderStrong),
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.md,
+                                        ),
+                                        borderSide: const BorderSide(
+                                          color: AppColors.lightBorderStrong,
+                                        ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(AppRadius.md),
-                                        borderSide: const BorderSide(color: AppColors.pitchEmerald, width: 1.5),
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.md,
+                                        ),
+                                        borderSide: const BorderSide(
+                                          color: AppColors.pitchEmerald,
+                                          width: 1.5,
+                                        ),
                                       ),
                                     ),
                                     validator: (value) {
@@ -253,15 +259,14 @@ class _LoginPageState extends State<LoginPage> {
                                         onPressed: isLoading
                                             ? null
                                             : () => _showMessage(
-                                                  'login.forgot_coming_soon'
-                                                      .tr(),
-                                                ),
+                                                'login.forgot_coming_soon'.tr(),
+                                              ),
                                         style: TextButton.styleFrom(
                                           minimumSize: const Size(0, 36),
                                           padding:
                                               const EdgeInsetsDirectional.only(
-                                            start: AppSpacing.sm,
-                                          ),
+                                                start: AppSpacing.sm,
+                                              ),
                                         ),
                                         child: Text(
                                           'login.forgot_password'.tr(),
@@ -275,7 +280,9 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                   TextFormField(
                                     controller: _password,
-                                    style: const TextStyle(color: AppColors.ink),
+                                    style: const TextStyle(
+                                      color: AppColors.ink,
+                                    ),
                                     focusNode: _passwordFocus,
                                     enabled: !isLoading,
                                     obscureText: !_passwordVisible,
@@ -292,21 +299,34 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       filled: true,
                                       fillColor: Colors.white,
-                                      hintStyle: const TextStyle(color: AppColors.slate400),
+                                      hintStyle: const TextStyle(
+                                        color: AppColors.slate400,
+                                      ),
                                       enabledBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(AppRadius.md),
-                                        borderSide: const BorderSide(color: AppColors.lightBorderStrong),
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.md,
+                                        ),
+                                        borderSide: const BorderSide(
+                                          color: AppColors.lightBorderStrong,
+                                        ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(AppRadius.md),
-                                        borderSide: const BorderSide(color: AppColors.pitchEmerald, width: 1.5),
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.md,
+                                        ),
+                                        borderSide: const BorderSide(
+                                          color: AppColors.pitchEmerald,
+                                          width: 1.5,
+                                        ),
                                       ),
                                       suffixIcon: IconButton(
                                         tooltip: _passwordVisible
                                             ? 'login.hide_password'.tr()
                                             : 'login.show_password'.tr(),
-                                        onPressed: () => setState(() =>
-                                            _passwordVisible = !_passwordVisible),
+                                        onPressed: () => setState(
+                                          () => _passwordVisible =
+                                              !_passwordVisible,
+                                        ),
                                         icon: Icon(
                                           _passwordVisible
                                               ? Icons.visibility_off_outlined
@@ -331,8 +351,8 @@ class _LoginPageState extends State<LoginPage> {
                                       _biometricAvailable) ...[
                                     const SizedBox(height: AppSpacing.md),
                                     OutlinedButton.icon(
-                                      onPressed: isLoading ||
-                                              _checkingBiometrics
+                                      onPressed:
+                                          isLoading || _checkingBiometrics
                                           ? null
                                           : _biometricLogin,
                                       icon: const Icon(
@@ -380,14 +400,13 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                               ),
                               TextButton(
-                                onPressed: () => context
-                                    .push('/register'),
+                                onPressed: () => context.push('/register'),
                                 style: TextButton.styleFrom(
                                   minimumSize: const Size(0, 36),
                                   padding:
                                       const EdgeInsetsDirectional.symmetric(
-                                    horizontal: AppSpacing.xs,
-                                  ),
+                                        horizontal: AppSpacing.xs,
+                                      ),
                                 ),
                                 child: Text(
                                   'login.request_trial'.tr(),
@@ -413,138 +432,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-class _LoginHero extends StatelessWidget {
-  const _LoginHero({
-    required this.isArabic,
-    required this.onLocaleTap,
-  });
-
-  final bool isArabic;
-  final VoidCallback onLocaleTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return SizedBox(
-      height: 238,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.topStart,
-                end: AlignmentDirectional.bottomEnd,
-                colors: [
-                  AppColors.obsidian,
-                  Color(0xFF061B20),
-                  AppColors.obsidian,
-                ],
-              ),
-            ),
-          ),
-          const PositionedDirectional(
-            top: -70,
-            end: -45,
-            child: SizedBox(
-              width: 230,
-              height: 230,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Color(0x6600DC82),
-                      Color(0x2200DC82),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            top: 16,
-            start: AppSpacing.lg,
-            end: AppSpacing.lg,
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.shield_outlined,
-                  color: AppColors.electricMint,
-                  size: 26,
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Text(
-                  'Goal',
-                  style: textTheme.titleLarge?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -0.6,
-                  ),
-                ),
-                Text(
-                  'Pro',
-                  style: textTheme.titleLarge?.copyWith(
-                    color: AppColors.electricMint,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -0.6,
-                  ),
-                ),
-                const Spacer(),
-                TextButton(
-                  onPressed: onLocaleTap,
-                  style: TextButton.styleFrom(
-                    backgroundColor: Colors.white.withAlpha(20),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: AppSpacing.md,
-                    ),
-                    minimumSize: const Size(0, 38),
-                    shape: const StadiumBorder(),
-                  ),
-                  child: Text(isArabic ? 'English' : 'العربية'),
-                ),
-              ],
-            ),
-          ),
-          PositionedDirectional(
-            start: AppSpacing.lg,
-            end: AppSpacing.lg,
-            bottom: 44,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'login.welcome'.tr(),
-                  style: textTheme.headlineMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    height: 1.12,
-                    letterSpacing: -0.7,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  'login.hero_subtitle'.tr(),
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.slate400,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _AuthAlert extends StatelessWidget {
-  const _AuthAlert({
-    required this.isError,
-    required this.messageKey,
-  });
+  const _AuthAlert({required this.isError, required this.messageKey});
 
   final bool isError;
   final String messageKey;
@@ -552,25 +441,20 @@ class _AuthAlert extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = isError ? AppColors.error : AppColors.warningText;
-    final background =
-        isError ? AppColors.errorBg : AppColors.warningBg;
+    final background = isError ? AppColors.errorBg : AppColors.warningBg;
     return Container(
       margin: const EdgeInsetsDirectional.only(bottom: AppSpacing.md),
       padding: const EdgeInsetsDirectional.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(
-          color: color.withAlpha(70),
-        ),
+        border: Border.all(color: color.withAlpha(70)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            isError
-                ? Icons.warning_amber_rounded
-                : Icons.timer_outlined,
+            isError ? Icons.warning_amber_rounded : Icons.timer_outlined,
             color: color,
             size: 20,
           ),
@@ -578,10 +462,8 @@ class _AuthAlert extends StatelessWidget {
           Expanded(
             child: Text(
               messageKey.tr(),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w700,
-                  ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: color, fontWeight: FontWeight.w700),
             ),
           ),
         ],

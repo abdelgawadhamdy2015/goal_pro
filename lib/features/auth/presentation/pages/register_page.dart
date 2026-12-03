@@ -16,9 +16,9 @@ import 'package:goal_pro/features/auth/domain/egypt_phone.dart';
 import 'package:goal_pro/features/auth/domain/password_strength.dart';
 import 'package:goal_pro/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:goal_pro/features/auth/presentation/widgets/auth_alert.dart';
+import 'package:goal_pro/features/auth/presentation/widgets/auth_header.dart';
 import 'package:goal_pro/features/auth/presentation/widgets/otp_sheet.dart';
 import 'package:goal_pro/features/auth/presentation/widgets/password_strength_meter.dart';
-import 'package:goal_pro/features/splash/presentation/widgets/goalpro_logo.dart';
 
 const _playerRanges = ['1 – 75', '75 – 250', '250 – 500', '500+'];
 
@@ -76,17 +76,19 @@ class _RegisterViewState extends State<_RegisterView> {
     final valid = _formKey.currentState!.validate();
     setState(() => _termsError = !_terms);
     if (!valid || !_terms) return;
-    cubit.add(RegisterStarted(
-      RegisterDraft(
-        name: _name.text.trim(),
-        phone: EgyptPhone.normalize(_phone.text)!,
-        password: _password.text,
-        locale: context.locale.languageCode,
-        academyName: _academy.text.trim(),
-        city: _city.text.trim(),
-        playersRange: _players,
+    cubit.add(
+      RegisterStarted(
+        RegisterDraft(
+          name: _name.text.trim(),
+          phone: EgyptPhone.normalize(_phone.text)!,
+          password: _password.text,
+          locale: context.locale.languageCode,
+          academyName: _academy.text.trim(),
+          city: _city.text.trim(),
+          playersRange: _players,
+        ),
       ),
-    ));
+    );
   }
 
   void _openOtp(BuildContext ctx) {
@@ -129,7 +131,15 @@ class _RegisterViewState extends State<_RegisterView> {
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       child: Column(
-                        children: [const _Header(), _buildForm(context)],
+                        children: [
+                          const AuthHeader(
+                            buttonText: 'login.login',
+                            authTitle: 'register.title',
+                            authSubtitle: 'register.subtitle',
+                            route: AppRoutes.login,
+                          ),
+                          _buildForm(context),
+                        ],
                       ),
                     ),
                   ),
@@ -180,8 +190,9 @@ class _RegisterViewState extends State<_RegisterView> {
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9+\s]')),
                     LengthLimitingTextInputFormatter(17),
                   ],
-                  onChanged: (_) =>
-                      context.read<RegisterBloc>().add(const RegisterFailureCleared()),
+                  onChanged: (_) => context.read<RegisterBloc>().add(
+                    const RegisterFailureCleared(),
+                  ),
                   validator: (v) => EgyptPhone.isValid(v ?? '')
                       ? null
                       : 'register.phone_invalid'.tr(),
@@ -311,67 +322,6 @@ class _RegisterViewState extends State<_RegisterView> {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header();
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return Container(
-      color: AppColors.obsidian,
-      child: Stack(
-        children: [
-          Positioned(
-            left: MediaQuery.sizeOf(context).width / 4,
-            width: 100,
-            child: ClipRect(child: Image.asset('assets/register.png')),
-          ),
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              AppSpacing.lg,
-              MediaQuery.paddingOf(context).top + AppSpacing.sm,
-              AppSpacing.lg,
-              AppSpacing.lg,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const GoalProLogo(size: 28),
-                    TextButton(
-                      onPressed: () => context.go(AppRoutes.login),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.electricMint,
-                      ),
-                      child: Text('register.login'.tr()),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  'register.title'.tr(),
-                  style: t.headlineSmall?.copyWith(
-                    color: AppColors.pearl,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  'register.subtitle'.tr(),
-                  style: t.bodyMedium?.copyWith(color: AppColors.slate400),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
