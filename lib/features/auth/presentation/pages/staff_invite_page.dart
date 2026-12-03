@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +13,7 @@ import 'package:goal_pro/design_system/theme/app_theme.dart';
 import 'package:goal_pro/design_system/tokens/app_colors.dart';
 import 'package:goal_pro/design_system/tokens/app_spacing.dart';
 import 'package:goal_pro/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:goal_pro/features/auth/domain/repositories/auth_repository_contract.dart';
+
 import 'package:goal_pro/features/auth/domain/password_strength.dart';
 import 'package:goal_pro/features/auth/presentation/bloc/staff_invite_bloc.dart';
 import 'package:goal_pro/features/auth/presentation/widgets/auth_alert.dart';
@@ -31,7 +29,7 @@ class StaffInviteAcceptPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => StaffInviteBloc(getIt<AuthRepositoryContract>(), token)..add(const InviteLoadRequested()),
+    create: (_) => StaffInviteBloc(getInvite: getIt(), acceptInvite: getIt(), token: token)..add(const InviteLoadRequested()),
     child: const _InviteView(),
   );
 }

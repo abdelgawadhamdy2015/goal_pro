@@ -8,6 +8,8 @@ import '../../features/auth/data/datasources/mock_auth_datasource.dart';
 import '../../features/auth/data/mock_auth_repository.dart';
 import '../../features/auth/domain/repositories/auth_repository_contract.dart';
 import '../../features/auth/domain/usecases/get_me_usecase.dart';
+import '../../features/auth/domain/usecases/get_staff_invite_usecase.dart';
+import '../../features/auth/domain/usecases/accept_staff_invite_usecase.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/register_usecase.dart';
 import '../../features/auth/domain/usecases/send_otp_usecase.dart';
@@ -44,6 +46,8 @@ Future<void> setupDependencies() async {
     ..registerLazySingleton(() => GetMeUseCase(getIt()))
     ..registerLazySingleton(() => SendOtpUseCase(getIt()))
     ..registerLazySingleton(() => RegisterUseCase(getIt()))
+    ..registerLazySingleton(() => GetStaffInviteUseCase(getIt()))
+    ..registerLazySingleton(() => AcceptStaffInviteUseCase(getIt()))
     ..registerLazySingleton<AuthBloc>(() => AuthBloc(login: getIt(), getMe: getIt()))
     ..registerLazySingleton<GoRouter>(() => buildRouter(getIt<AuthBloc>(), getIt<SessionEvents>()));
 

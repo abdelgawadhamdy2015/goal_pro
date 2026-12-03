@@ -1,0 +1,3 @@
+import '../../../../core/result/result.dart';
+import '../repositories/auth_repository_contract.dart';
+class AcceptStaffInviteUseCase {const AcceptStaffInviteUseCase(this.repository);final AuthRepositoryContract repository;Future<Result<String>> call(String token,{required String password,required String confirmation})=>repository.acceptStaffInvite(token,password:password,confirmation:confirmation);}
