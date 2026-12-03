@@ -1,5 +1,7 @@
 {
-  "app": { "name": "GoalPro" },
+  "app": {
+    "name": "GoalPro"
+  },
   "splash": {
     "chip": "One Portal • Pitch to Parent",
     "headline_a": "Run Your Football",
@@ -9,17 +11,49 @@
     "sign_in": "Sign In to GoalPro",
     "start_trial": "Start 14-Day Free Trial"
   },
-  "common": { "retry": "Try again" },
-  "empty": { "title": "Nothing here yet", "message": "When there is something to show, it will appear here." },
+  "common": {
+    "retry": "Try again"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "message": "When there is something to show, it will appear here."
+  },
   "errors": {
     "unauthorized": "Please sign in to continue.",
     "paymentRequired": "This feature requires an active subscription.",
+    "parentPlusRequired": "This feature is part of Parent Plus.",
     "forbidden": "You don't have permission to do that.",
     "conflict": "This conflicts with existing data. Refresh and try again.",
     "validation": "Some details are invalid. Please review and try again.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
     "network": "No internet connection.",
     "server": "Something went wrong on our side. Please try later.",
     "unknown": "An unexpected error occurred."
+  },
+  "offline": {
+    "banner": "You're offline. Check your connection."
+  },
+  "login": {
+    "title": "Sign in",
+    "phone": "Mobile number",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalid_credentials": "Incorrect mobile number or password."
+  },
+  "home": {
+    "welcome": "Welcome, {name}",
+    "memberships": "Academies: {count}",
+    "children": "Children: {count}",
+    "logout": "Sign out"
+  },
+  "parent_plus": {
+    "title": "Unlock Parent Plus",
+    "subtitle": "Follow your child's attendance, reports and coach feedback in real time.",
+    "benefit_1": "Instant attendance alerts",
+    "benefit_2": "Coach reports and player cards",
+    "benefit_3": "Payments and subscriptions at a glance",
+    "cta": "Upgrade to Parent Plus",
+    "close": "Not now"
   },
   "ui_kit": {
     "title": "UI Kit Components",

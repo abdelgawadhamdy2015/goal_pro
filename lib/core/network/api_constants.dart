@@ -6,6 +6,8 @@ abstract final class ApiConstants {
   );
 
   // TD-04
-  static const String me = '/api/v1/me'; // GET (role + children) | PATCH { locale }
-  // Auth ticket: static const String token = '/api/v1/auth/token';
+  static const String token = '/api/v1/auth/token'; // POST
+  static const String me =
+      '/api/v1/me'; // GET (role + children) | PATCH { locale }
+  static const String openApi = '/docs/api.json';
 }

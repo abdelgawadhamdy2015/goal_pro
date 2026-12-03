@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:goal_pro/core/router/app_router.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../design_system/design_system.dart';
@@ -29,14 +31,13 @@ class _SplashPageState extends State<SplashPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<LocaleBloc>().add(
-            LocaleInitialized(AppLocale.fromCode(context.locale.languageCode)),
-          );
+        LocaleInitialized(AppLocale.fromCode(context.locale.languageCode)),
+      );
     });
   }
 
-  void _openUiKit() => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const UiKitGalleryPage()),
-      );
+  void _openUiKit() => Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => const UiKitGalleryPage()));
 
   @override
   Widget build(BuildContext context) {
@@ -123,9 +124,7 @@ class _SplashPageState extends State<SplashPage> {
                             const SizedBox(height: AppSpacing.lg),
                             GoalProButton(
                               label: 'splash.sign_in'.tr(),
-                              onPressed: () {
-                                // TODO(GT-2): context.go('/login') once Auth lands.
-                              },
+                              onPressed: () => context.go(AppRoutes.login),
                             ),
                             const SizedBox(height: AppSpacing.md),
                             GoalProButton(
@@ -169,15 +168,19 @@ class _BrandChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.shield_outlined, size: 16, color: AppColors.electricMint),
+          const Icon(
+            Icons.shield_outlined,
+            size: 16,
+            color: AppColors.electricMint,
+          ),
           const SizedBox(width: AppSpacing.sm),
           Flexible(
             child: Text(
               'splash.chip'.tr(),
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: AppColors.electricMint,
-                    fontWeight: FontWeight.w700,
-                  ),
+                color: AppColors.electricMint,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
