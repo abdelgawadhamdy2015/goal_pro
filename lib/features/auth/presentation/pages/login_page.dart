@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/di/injection.dart';
-import '../../../core/error/failure.dart';
-import '../../../design_system/design_system.dart';
-import '../application/me_notifier.dart';
+import '../../../../core/di/injection.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../design_system/design_system.dart';
+import '../../application/me_notifier.dart';
 
 /// Minimal login used to exercise the network layer (GT-109).
 /// The full Auth UI replaces this in the Auth ticket; the 422 -> field mapping
@@ -86,9 +86,7 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: AppSpacing.md),
               Text(
                 general,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
+                style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: AppColors.error),
               ),
             ],

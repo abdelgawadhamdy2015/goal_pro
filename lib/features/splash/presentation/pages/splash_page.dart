@@ -130,9 +130,7 @@ class _SplashPageState extends State<SplashPage> {
                             GoalProButton(
                               label: 'splash.start_trial'.tr(),
                               variant: GoalProButtonVariant.dark,
-                              onPressed: () {
-                                // TODO(GT-2): trial / sign-up flow.
-                              },
+                              onPressed: () => context.go(AppRoutes.register),
                             ),
                             const SizedBox(height: AppSpacing.sm),
                           ],

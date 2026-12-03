@@ -72,5 +72,43 @@
     "pending": "Pending",
     "overdue": "Overdue",
     "coach": "Coach"
+  },
+  "register": {
+    "title": "Create Your Academy Account",
+    "subtitle": "Start managing your academy professionally with GoalPro.",
+    "login": "Already have an account? Sign in",
+    "full_name": "Full Name",
+    "name_required": "Enter your full name (at least 2 characters).",
+    "phone": "Mobile Number",
+    "phone_invalid": "Enter a valid Egyptian mobile number.",
+    "academy_name": "Academy Name",
+    "academy_required": "Enter your academy name.",
+    "city": "City",
+    "city_required": "Enter your city.",
+    "players": "Number of Players",
+    "password": "Password",
+    "password_weak": "Your password is too weak. Choose a stronger password.",
+    "terms": "I agree to the Terms & Conditions and Privacy Policy.",
+    "terms_required": "You must accept the terms and conditions to continue.",
+    "submit": "Create Account",
+    "duplicate_title": "Mobile Number Already Registered",
+    "duplicate_message": "The number {phone} is already linked to an account. Please sign in instead.",
+    "sign_in": "Sign In"
+  },
+  "otp": {
+    "title": "Verify Your Mobile Number",
+    "subtitle": "Enter the 6-digit verification code sent to {phone}.",
+    "code": "Verification Code",
+    "invalid": "Enter a valid 6-digit verification code.",
+    "verify": "Verify & Create Account",
+    "resend": "Resend Code",
+    "resend_in": "Resend code in {seconds}s"
+  },
+  "password_strength": {
+    "empty": "",
+    "weak": "Weak password",
+    "fair": "Fair password",
+    "good": "Good password",
+    "strong": "Strong password"
   }
 }
