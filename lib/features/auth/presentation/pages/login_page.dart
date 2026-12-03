@@ -201,6 +201,7 @@ class _LoginPageState extends State<LoginPage> {
                                   const SizedBox(height: AppSpacing.xs),
                                   TextFormField(
                                     controller: _identity,
+                                    style: const TextStyle(color: AppColors.ink),
                                     focusNode: _identityFocus,
                                     enabled: !isLoading,
                                     keyboardType: TextInputType.emailAddress,
@@ -214,9 +215,19 @@ class _LoginPageState extends State<LoginPage> {
                                       hintText: 'login.identity_hint'.tr(),
                                       prefixIcon: const Icon(
                                         Icons.person_outline_rounded,
+                                        color: AppColors.slate500,
                                       ),
                                       filled: true,
                                       fillColor: Colors.white,
+                                      hintStyle: const TextStyle(color: AppColors.slate400),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(AppRadius.md),
+                                        borderSide: const BorderSide(color: AppColors.lightBorderStrong),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(AppRadius.md),
+                                        borderSide: const BorderSide(color: AppColors.pitchEmerald, width: 1.5),
+                                      ),
                                     ),
                                     validator: (value) {
                                       if (value == null ||
@@ -264,6 +275,7 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                   TextFormField(
                                     controller: _password,
+                                    style: const TextStyle(color: AppColors.ink),
                                     focusNode: _passwordFocus,
                                     enabled: !isLoading,
                                     obscureText: !_passwordVisible,
@@ -276,6 +288,7 @@ class _LoginPageState extends State<LoginPage> {
                                       hintText: 'login.password_hint'.tr(),
                                       prefixIcon: const Icon(
                                         Icons.lock_outline_rounded,
+                                        color: AppColors.slate500,
                                       ),
                                       filled: true,
                                       fillColor: Colors.white,
