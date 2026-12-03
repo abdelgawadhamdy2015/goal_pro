@@ -38,7 +38,24 @@
     "phone": "Mobile number",
     "password": "Password",
     "submit": "Sign in",
-    "invalid_credentials": "Incorrect mobile number or password."
+    "invalid_credentials": "Invalid phone number or password. Please try again.",
+    "identity": "Mobile Number (+20) or Email",
+    "identity_hint": "+20 10 1234 5678",
+    "identity_required": "Enter your mobile number or email.",
+    "password_hint": "Enter your password",
+    "password_required": "Enter your password.",
+    "welcome": "Welcome Back\\nto the Pitch.",
+    "hero_subtitle": "Manage your football academy with GoalPro.",
+    "forgot_password": "Forgot password?",
+    "forgot_coming_soon": "Password recovery will be available soon.",
+    "biometric": "Sign in with FaceID / TouchID",
+    "biometric_reason": "Authenticate to securely access your GoalPro account.",
+    "biometric_unavailable": "Biometric authentication is not available on this device.",
+    "rate_limited": "Too many attempts. Please wait before trying again.",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "footer": "Managing a football academy?",
+    "request_trial": "Request 14-day trial"
   },
   "home": {
     "welcome": "Welcome, {name}",
@@ -111,4 +128,4 @@
     "good": "Good password",
     "strong": "Strong password"
   }
-}
+}\n
