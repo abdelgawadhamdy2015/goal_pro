@@ -33,7 +33,7 @@ Future<void> setupDependencies() async {
     ..registerLazySingleton<SessionEvents>(SessionEvents.new)
     ..registerLazySingleton<Dio>(() => DioFactory.create(getIt<SessionEvents>()))
     ..registerLazySingleton<ApiService>(() => ApiService(getIt<Dio>()))
-    ..registerFactory<ConnectivityBloc>(ConnectivityBloc.new)
+    ..registerFactory<ConnectivityBloc>(() => ConnectivityBloc())
     ..registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSource(getIt<ApiService>()));
 
   getIt.registerLazySingleton<AuthRepositoryContract>(() {
