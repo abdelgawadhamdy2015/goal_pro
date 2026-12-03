@@ -1,0 +1,4 @@
+part of 'register_bloc.dart';
+final class RegisterState extends Equatable {const RegisterState({this.sendingOtp=false,this.registering=false,this.otpSent=false,this.done=false,this.failure,this.otpFailure});final bool sendingOtp,registering,otpSent,done;final Failure? failure,otpFailure;bool get busy=>sendingOtp||registering;
+ RegisterState copyWith({bool? sendingOtp,bool? registering,bool? otpSent,bool? done,Failure? failure,Failure? otpFailure,bool clearFailure=false,bool clearOtpFailure=false})=>RegisterState(sendingOtp:sendingOtp??this.sendingOtp,registering:registering??this.registering,otpSent:otpSent??this.otpSent,done:done??this.done,failure:clearFailure?null:(failure??this.failure),otpFailure:clearOtpFailure?null:(otpFailure??this.otpFailure));
+ @override List<Object?> get props=>[sendingOtp,registering,otpSent,done,failure,otpFailure];}

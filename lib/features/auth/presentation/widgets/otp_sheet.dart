@@ -57,18 +57,18 @@ class _OtpSheetState extends State<OtpSheet> {
       return;
     }
     setState(() => _short = false);
-    context.read<RegisterCubit>().verify(_code.text);
+    context.read<RegisterBloc>().add(RegisterOtpSubmitted(_code.text));
   }
 
   Future<void> _resend() async {
-    await context.read<RegisterCubit>().resend();
+    context.read<RegisterBloc>().add(const RegisterOtpResent());
     if (mounted) setState(_tick);
   }
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    return BlocListener<RegisterCubit, RegisterState>(
+    return BlocListener<RegisterBloc, RegisterState>(
       listenWhen: (p, c) => (p.otpSent && !c.otpSent) || (!p.done && c.done),
       listener: (ctx, _) => Navigator.of(ctx).pop(),
       child: Padding(
@@ -82,7 +82,7 @@ class _OtpSheetState extends State<OtpSheet> {
             AppSpacing.lg,
             AppSpacing.lg,
           ),
-          child: BlocBuilder<RegisterCubit, RegisterState>(
+          child: BlocBuilder<RegisterBloc, RegisterState>(
             builder: (context, s) {
               final f = s.otpFailure;
               final fieldErr = f?.type == FailureType.validation

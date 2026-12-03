@@ -1,0 +1,4 @@
+part of 'staff_invite_bloc.dart';
+final class InviteState extends Equatable {const InviteState({this.status=InviteStatus.loading,this.invite,this.failure,this.signedIn=false});final InviteStatus status;final StaffInvite? invite;final Failure? failure;final bool signedIn;bool get done=>status==InviteStatus.done;
+ InviteState copyWith({InviteStatus? status,StaffInvite? invite,Failure? failure,bool? signedIn,bool clearFailure=false})=>InviteState(status:status??this.status,invite:invite??this.invite,failure:clearFailure?null:(failure??this.failure),signedIn:signedIn??this.signedIn);
+ @override List<Object?> get props=>[status,invite,failure,signedIn];}

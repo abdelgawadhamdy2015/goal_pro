@@ -14,8 +14,8 @@ import 'package:goal_pro/design_system/components/status_badge.dart';
 import 'package:goal_pro/design_system/theme/app_theme.dart';
 import 'package:goal_pro/design_system/tokens/app_colors.dart';
 import 'package:goal_pro/design_system/tokens/app_spacing.dart';
-import 'package:goal_pro/features/auth/application/me_notifier.dart';
-import 'package:goal_pro/features/auth/data/auth_repository.dart';
+import 'package:goal_pro/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:goal_pro/features/auth/domain/repositories/auth_repository_contract.dart';
 import 'package:goal_pro/features/auth/domain/password_strength.dart';
 import 'package:goal_pro/features/auth/presentation/bloc/staff_invite_bloc.dart';
 import 'package:goal_pro/features/auth/presentation/widgets/auth_alert.dart';
@@ -31,7 +31,7 @@ class StaffInviteAcceptPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => StaffInviteCubit(getIt<AuthRepository>(), token)..load(),
+    create: (_) => StaffInviteBloc(getIt<AuthRepositoryContract>(), token)..add(const InviteLoadRequested()),
     child: const _InviteView(),
   );
 }
@@ -66,10 +66,10 @@ class _InviteViewState extends State<_InviteView> {
 
   void _submit() {
     FocusScope.of(context).unfocus();
-    final cubit = context.read<StaffInviteCubit>();
+    final cubit = context.read<StaffInviteBloc>();
     if (cubit.state.status != InviteStatus.ready) return;
     if (!_formKey.currentState!.validate()) return;
-    cubit.accept(password: _password.text, confirmation: _confirm.text);
+    cubit.add(InviteAccepted(password: _password.text, confirmation: _confirm.text));
   }
 
   @override
@@ -78,11 +78,11 @@ class _InviteViewState extends State<_InviteView> {
     return Theme(
       data: AppTheme.light(isArabic: isAr),
       child: Builder(
-        builder: (context) => BlocConsumer<StaffInviteCubit, InviteState>(
+        builder: (context) => BlocConsumer<StaffInviteBloc, InviteState>(
           listenWhen: (p, c) => !p.done && c.done,
           listener: (ctx, s) {
             if (s.signedIn) {
-              unawaited(getIt<MeNotifier>().hydrate()); // router -> /home
+              getIt<AuthBloc>().add(const AuthRefreshRequested()); // router -> /home
             } else {
               ScaffoldMessenger.of(ctx).showSnackBar(
                 SnackBar(content: Text('invite.accepted_login'.tr())),
@@ -138,7 +138,7 @@ class _InviteViewState extends State<_InviteView> {
         return ErrorStateView(
           message: s.failure!.localizedMessage,
           retryLabel: 'common.retry'.tr(),
-          onRetry: context.read<StaffInviteCubit>().load,
+          onRetry: () => context.read<StaffInviteBloc>().add(const InviteLoadRequested()),
         );
       case InviteStatus.invalid:
         return Padding(

@@ -12,8 +12,8 @@ import 'package:goal_pro/design_system/components/goalpro_input.dart';
 import 'package:goal_pro/design_system/theme/app_theme.dart';
 import 'package:goal_pro/design_system/tokens/app_colors.dart';
 import 'package:goal_pro/design_system/tokens/app_spacing.dart';
-import 'package:goal_pro/features/auth/application/me_notifier.dart';
-import 'package:goal_pro/features/auth/data/auth_repository.dart';
+import 'package:goal_pro/features/auth/presentation/bloc/auth_bloc.dart';
+
 import 'package:goal_pro/features/auth/domain/egypt_phone.dart';
 import 'package:goal_pro/features/auth/domain/password_strength.dart';
 import 'package:goal_pro/features/auth/presentation/bloc/register_bloc.dart';
@@ -30,7 +30,7 @@ class RegisterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => RegisterCubit(getIt<AuthRepository>()),
+    create: (_) => RegisterBloc(sendOtp: getIt(), register: getIt()),
     child: const _RegisterView(),
   );
 }
@@ -73,12 +73,12 @@ class _RegisterViewState extends State<_RegisterView> {
 
   void _submit() {
     FocusScope.of(context).unfocus();
-    final cubit = context.read<RegisterCubit>();
+    final cubit = context.read<RegisterBloc>();
     if (cubit.state.busy) return; // prevents duplicate submissions
     final valid = _formKey.currentState!.validate();
     setState(() => _termsError = !_terms);
     if (!valid || !_terms) return;
-    cubit.start(
+    cubit.add(RegisterStarted(
       RegisterDraft(
         name: _name.text.trim(),
         phone: EgyptPhone.normalize(_phone.text)!,
@@ -88,11 +88,11 @@ class _RegisterViewState extends State<_RegisterView> {
         city: _city.text.trim(),
         playersRange: _players,
       ),
-    );
+    ));
   }
 
   void _openOtp(BuildContext ctx) {
-    final cubit = ctx.read<RegisterCubit>();
+    final cubit = ctx.read<RegisterBloc>();
     showModalBottomSheet<void>(
       context: ctx,
       isScrollControlled: true,
@@ -112,13 +112,13 @@ class _RegisterViewState extends State<_RegisterView> {
       child: Theme(
         data: AppTheme.light(isArabic: isAr),
         child: Builder(
-          builder: (context) => BlocListener<RegisterCubit, RegisterState>(
+          builder: (context) => BlocListener<RegisterBloc, RegisterState>(
             listenWhen: (p, c) =>
                 (!p.otpSent && c.otpSent) || (!p.done && c.done),
             listener: (ctx, s) {
               if (s.done) {
                 // Token is stored; hydrate /me -> router redirects to /home.
-                unawaited(getIt<MeNotifier>().hydrate());
+                getIt<AuthBloc>().add(const AuthRefreshRequested());
               } else {
                 _openOtp(ctx);
               }
@@ -153,7 +153,7 @@ class _RegisterViewState extends State<_RegisterView> {
       child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
-        child: BlocBuilder<RegisterCubit, RegisterState>(
+        child: BlocBuilder<RegisterBloc, RegisterState>(
           buildWhen: (p, c) => p.failure != c.failure,
           builder: (context, s) {
             final f = s.failure;
@@ -183,7 +183,7 @@ class _RegisterViewState extends State<_RegisterView> {
                     LengthLimitingTextInputFormatter(17),
                   ],
                   onChanged: (_) =>
-                      context.read<RegisterCubit>().clearFailure(),
+                      context.read<RegisterBloc>().add(const RegisterFailureCleared()),
                   validator: (v) => EgyptPhone.isValid(v ?? '')
                       ? null
                       : 'register.phone_invalid'.tr(),
@@ -275,7 +275,7 @@ class _RegisterViewState extends State<_RegisterView> {
       padding: const EdgeInsetsDirectional.all(AppSpacing.md),
       child: SafeArea(
         top: false,
-        child: BlocBuilder<RegisterCubit, RegisterState>(
+        child: BlocBuilder<RegisterBloc, RegisterState>(
           builder: (context, s) {
             final f = s.failure;
             Widget? alert;
