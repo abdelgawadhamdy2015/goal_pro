@@ -12,14 +12,17 @@ class AuthRepository implements AuthRepositoryContract {
   final AuthRemoteDataSource _remote;
 
   @override
-  Future<Result<String>> login({required String phone, required String password}) =>
-      safeCall(() => _remote.login(phone, password));
+  Future<Result<String>> login({
+    required String phone,
+    required String password,
+  }) => safeCall(() => _remote.login(phone, password));
 
   @override
   Future<Result<MeResponse>> fetchMe() => safeCall(_remote.fetchMe);
 
   @override
-  Future<Result<void>> sendOtp(String phone) => safeCall(() => _remote.sendOtp(phone));
+  Future<Result<void>> sendOtp(String phone) =>
+      safeCall(() => _remote.sendOtp(phone));
 
   @override
   Future<Result<String>> register(RegisterRequest request) =>
