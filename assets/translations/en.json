@@ -1,0 +1,42 @@
+{
+  "app": { "name": "GoalPro" },
+  "splash": {
+    "chip": "One Portal • Pitch to Parent",
+    "headline_a": "Run Your Football",
+    "headline_accent": "Academy",
+    "headline_b": "Like the Pros.",
+    "subtitle": "2-second QR check-ins, FIFA player cards, coach reports, and live monthly profit.",
+    "sign_in": "Sign In to GoalPro",
+    "start_trial": "Start 14-Day Free Trial"
+  },
+  "common": { "retry": "Try again" },
+  "empty": { "title": "Nothing here yet", "message": "When there is something to show, it will appear here." },
+  "errors": {
+    "unauthorized": "Please sign in to continue.",
+    "paymentRequired": "This feature requires an active subscription.",
+    "forbidden": "You don't have permission to do that.",
+    "conflict": "This conflicts with existing data. Refresh and try again.",
+    "validation": "Some details are invalid. Please review and try again.",
+    "network": "No internet connection.",
+    "server": "Something went wrong on our side. Please try later.",
+    "unknown": "An unexpected error occurred."
+  },
+  "ui_kit": {
+    "title": "UI Kit Components",
+    "buttons": "Buttons & touch targets (48dp min)",
+    "inputs": "Input states (valid / error)",
+    "badges": "Semantic badges & shimmer",
+    "states": "Empty & error states",
+    "primary_cta": "Primary Emerald CTA",
+    "dark_action": "Dark Obsidian Action",
+    "secondary_outline": "Secondary Outline",
+    "disabled": "Disabled",
+    "loading": "Loading",
+    "phone": "Mobile number",
+    "phone_error": "Enter a valid Egyptian mobile number (+20).",
+    "active": "Active",
+    "pending": "Pending",
+    "overdue": "Overdue",
+    "coach": "Coach"
+  }
+}
