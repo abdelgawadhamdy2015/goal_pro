@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
 
 import '../../../../core/error/failure.dart';
@@ -23,6 +24,7 @@ class _LoginPageState extends State<LoginPage> {
   final _passwordFocus = FocusNode();
   final _localAuth = LocalAuthentication();
 
+  bool _passwordVisible = false;
   bool _biometricAvailable = false;
   bool _checkingBiometrics = true;
 
@@ -264,7 +266,7 @@ class _LoginPageState extends State<LoginPage> {
                                     controller: _password,
                                     focusNode: _passwordFocus,
                                     enabled: !isLoading,
-                                    obscureText: true,
+                                    obscureText: !_passwordVisible,
                                     textInputAction: TextInputAction.done,
                                     onFieldSubmitted: (_) => _submit(),
                                     autofillHints: const [
@@ -277,6 +279,18 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       filled: true,
                                       fillColor: Colors.white,
+                                      suffixIcon: IconButton(
+                                        tooltip: _passwordVisible
+                                            ? 'login.hide_password'.tr()
+                                            : 'login.show_password'.tr(),
+                                        onPressed: () => setState(() =>
+                                            _passwordVisible = !_passwordVisible),
+                                        icon: Icon(
+                                          _passwordVisible
+                                              ? Icons.visibility_off_outlined
+                                              : Icons.visibility_outlined,
+                                        ),
+                                      ),
                                     ),
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
