@@ -292,6 +292,15 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       filled: true,
                                       fillColor: Colors.white,
+                                      hintStyle: const TextStyle(color: AppColors.slate400),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(AppRadius.md),
+                                        borderSide: const BorderSide(color: AppColors.lightBorderStrong),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(AppRadius.md),
+                                        borderSide: const BorderSide(color: AppColors.pitchEmerald, width: 1.5),
+                                      ),
                                       suffixIcon: IconButton(
                                         tooltip: _passwordVisible
                                             ? 'login.hide_password'.tr()
